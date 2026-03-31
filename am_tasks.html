@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraMine - Nodes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script src='//libtl.com/sdk.js' data-zone='10409671' data-sdk='show_10409671'></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#0f1115",          
+              "on-surface": "#f8fafc",       
+              "surface-container-lowest": "#15181e", 
+              "surface-container-low": "#1a1d24",
+              "surface-container": "#1f232b",
+              "surface-container-high": "#272c35",
+              "surface-container-highest": "#333945",
+              "on-surface-variant": "#94a3b8", 
+              "outline-variant": "#333945",
+              "primary": "#fbbf24",          
+              "primary-container": "#d97706",
+              "on-primary": "#0f1115",       
+              "secondary": "#38bdf8",        
+              "tertiary": "#a78bfa",         
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f1115; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { min-height: max(884px, 100dvh); }
+        .aura-border { border: 1px solid rgba(251, 191, 36, 0.2); }
+        .aura-glow-subtle { box-shadow: 0 0 15px rgba(251, 191, 36, 0.05); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col selection:bg-primary/20 selection:text-primary">
+
+<header class="fixed top-0 w-full z-50 bg-[#0f1115]/90 backdrop-blur-md flex items-center justify-between px-5 h-16 w-full border-b border-white/5">
+    <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl overflow-hidden bg-surface-container-highest border border-primary/20 p-0.5">
+            <img alt="User" class="w-full h-full object-cover rounded-lg" src="https://ui-avatars.com/api/?name=User&background=fbbf24&color=0f1115&rounded=false"/>
+        </div>
+        <div class="flex flex-col">
+            <span class="font-headline text-sm font-bold tracking-tight text-on-surface uppercase">Aura Nodes</span>
+            <span class="text-[10px] text-primary font-medium opacity-80 font-mono">System Active</span>
+        </div>
+    </div>
+    <button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 duration-100">
+        more_vert
+    </button>
+</header>
+
+<main class="pt-24 pb-32 px-5 max-w-md mx-auto">
+    <section class="mb-8">
+        <div class="bg-surface-container-low border border-primary/20 rounded-2xl p-5 relative overflow-hidden aura-glow-subtle">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+            <div class="flex gap-4 relative z-10">
+                <span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                <p class="text-[13px] leading-relaxed font-medium text-on-surface-variant">
+                    <span class="text-primary font-bold">PROTOCOL:</span> প্রতি টাস্ক বাটন ক্লিক করে নির্দিষ্ট সময় পর্যন্ত ওই পেইজে থাকুন। USA, CANADA, UK আইপি ব্যবহার করতে পারেন, যদি আইপি ব্যবহার করলে পেজ লোড না হয় তবে আইপি ছাড়া কাজ করুন। সাইন আপ অপশন থাকলে temp-mail ব্যবহার করে সাইন আপ করুন।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-6 flex items-center justify-between">
+        <h2 class="text-2xl font-headline font-extrabold tracking-tight text-on-surface">Active Nodes</h2>
+        <div class="bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-lg shadow-[0_0_10px_rgba(251,191,36,0.1)]">
+            <span id="available-count" class="text-[10px] font-bold uppercase tracking-widest text-primary font-headline">20 Online</span>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-2 gap-3" id="task-grid">
+        </div>
+</main>
+
+<div class="fixed bottom-6 w-full px-5 z-50">
+    <nav class="bg-surface-container-high/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex justify-around items-center px-2 py-2 w-full">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 px-4 py-2 rounded-xl" href="auramine.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Hub</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-primary/15 text-primary rounded-xl px-4 py-2 active:scale-90 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Nodes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_withdraw.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Wallet</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Profile</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // === CLOUDFLARE CONFIG ===
+    const API_URL = "https://auramine-backend.cyberx-authority.workers.dev";
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+    const tgUser = tg?.initDataUnsafe?.user;
+    const tgId = tgUser ? String(tgUser.id) : "test_user_am001"; 
+
+    // Update Profile Picture in Header
+    if (tgUser) {
+        const avatarImg = document.querySelector('header img');
+        if (avatarImg) {
+            if (tgUser.photo_url) avatarImg.src = tgUser.photo_url;
+            else avatarImg.src = `https://ui-avatars.com/api/?name=${tgUser.first_name || 'User'}&background=fbbf24&color=0f1115&rounded=false`;
+        }
+    }
+
+    // === TASK CONFIG ===
+    const TOTAL_TASKS = 20;
+    const COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 hours
+    
+    const taskGrid = document.getElementById('task-grid');
+    const availableCountEl = document.getElementById('available-count');
+
+    // --- Inject High-Tech Popup Overlay ---
+    const overlayHtml = `
+        <div id="ad-overlay" class="fixed inset-0 z-[100] bg-[#0f1115]/90 backdrop-blur-md flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300">
+            <div class="bg-surface-container-low p-8 rounded-3xl shadow-2xl flex flex-col items-center max-w-[85%] text-center border border-primary/20">
+                <div class="relative w-16 h-16 mb-4 flex items-center justify-center">
+                    <div class="absolute inset-0 border-t-2 border-primary rounded-full animate-spin"></div>
+                    <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">memory</span>
+                </div>
+                <h3 class="text-xl font-headline font-bold text-on-surface mb-2 tracking-tight" id="ad-title">Establishing Connection</h3>
+                <p class="text-xs text-primary mb-6 font-medium bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20 font-mono">
+                    Maintain connection. Do not close app.
+                </p>
+                <div class="text-5xl font-headline font-extrabold text-primary mb-2" id="ad-countdown">0</div>
+                <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Seconds Remaining</span>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', overlayHtml);
+    const popup = document.getElementById('ad-overlay');
+    const countdownEl = document.getElementById('ad-countdown');
+
+    let isTaskActive = false;
+    let currentTaskInterval = null;
+    let targetEndTime = 0;
+    let currentTaskId = null;
+    let currentReward = 0;
+
+    // Helper: Format milliseconds
+    function formatTimeLeft(ms) {
+        let totalMins = Math.floor(ms / 60000);
+        let h = Math.floor(totalMins / 60);
+        let m = totalMins % 60;
+        return `${h}h ${m}m`;
+    }
+
+    // Custom Toast
+    function showToast(message) {
+        const existing = document.getElementById('am-toast');
+        if(existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.id = 'am-toast';
+        toast.className = 'fixed bottom-32 left-1/2 -translate-x-1/2 bg-surface-container-high border border-white/10 text-primary px-6 py-3 rounded-full text-xs font-bold font-headline uppercase tracking-widest shadow-2xl z-[150] transition-opacity duration-300 opacity-0 whitespace-nowrap';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }
+
+    // Core Render Function
+    function renderTasks() {
+        taskGrid.innerHTML = '';
+        let now = Date.now();
+        let availableCount = 0;
+
+        for (let i = 1; i <= TOTAL_TASKS; i++) {
+            let lastClicked = localStorage.getItem(`am_task_${i}`);
+            let timePassed = lastClicked ? now - parseInt(lastClicked) : COOLDOWN_MS;
+
+            if (timePassed < COOLDOWN_MS) {
+                // Locked State
+                let timeLeft = COOLDOWN_MS - timePassed;
+                taskGrid.insertAdjacentHTML('beforeend', `
+                    <div class="col-span-1 bg-surface-container-low rounded-2xl p-4 flex flex-col justify-between min-h-[110px] opacity-60 border border-white/5 grayscale-[50%]">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-on-surface-variant font-headline tracking-wide">Node ${i}</span>
+                            <span class="material-symbols-outlined text-xs text-on-surface-variant">lock</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 mt-4 bg-surface-container-highest w-fit px-2 py-1 rounded-md">
+                            <span class="material-symbols-outlined text-[14px] text-tertiary">schedule</span>
+                            <span class="text-[10px] font-bold text-tertiary font-mono timer-text" data-expire="${parseInt(lastClicked) + COOLDOWN_MS}">${formatTimeLeft(timeLeft)}</span>
+                        </div>
+                    </div>
+                `);
+            } else {
+                // Active State
+                availableCount++;
+                let icon = i % 2 === 0 ? 'data_exploration' : 'dns';
+                
+                taskGrid.insertAdjacentHTML('beforeend', `
+                    <button onclick="startTask(${i})" class="col-span-1 bg-gradient-to-br from-surface-container-low to-surface-container-high rounded-2xl p-4 flex flex-col justify-between min-h-[110px] shadow-lg active:scale-[0.96] transition-transform text-left border border-primary/20 aura-glow-subtle group">
+                        <div class="flex justify-between items-start w-full">
+                            <span class="text-xs font-bold text-on-surface font-headline tracking-wide group-hover:text-primary transition-colors">Node ${i}</span>
+                            <span class="material-symbols-outlined text-sm text-primary bg-primary/10 p-1.5 rounded-lg">${icon}</span>
+                        </div>
+                        <span class="text-xs font-bold text-primary mt-4 tracking-widest uppercase">Connect</span>
+                    </button>
+                `);
+            }
+        }
+        availableCountEl.innerText = `${availableCount} Online`;
+    }
+
+    // --- Task Click Logic ---
+    window.startTask = function(taskId) {
+        if (isTaskActive) return; 
+        isTaskActive = true;
+        currentTaskId = taskId;
+
+        // 1. Generate random browsing time: 3 to 5 minutes (180s to 300s)
+        const totalSeconds = Math.floor(Math.random() * (300 - 180 + 1)) + 180;
+        targetEndTime = Date.now() + (totalSeconds * 1000);
+        
+        // 2. Generate random reward: 3, 4, or 5 points
+        currentReward = Math.floor(Math.random() * 3) + 3;
+
+        // 3. Open the Stealth Ad link
+        const targetUrl = 'https://my-ad-stealth.web.app/';
+        if (tg && tg.initData) {
+            tg.openLink(targetUrl);
+        } else {
+            window.open(targetUrl, '_blank');
+        }
+
+        // 4. Show the countdown overlay
+        countdownEl.innerText = totalSeconds;
+        popup.classList.remove('hidden');
+        setTimeout(() => popup.classList.remove('opacity-0'), 10);
+
+        // 5. Start the timer loop
+        currentTaskInterval = setInterval(() => {
+            let timeLeft = Math.ceil((targetEndTime - Date.now()) / 1000);
+            
+            if (timeLeft <= 0) {
+                clearInterval(currentTaskInterval);
+                finishTask(true);
+            } else {
+                countdownEl.innerText = timeLeft;
+            }
+        }, 1000);
+    };
+
+    // --- Reward & Database Sync Logic ---
+    function finishTask(success) {
+        isTaskActive = false;
+        
+        // Hide overlay
+        popup.classList.add('opacity-0');
+        setTimeout(() => popup.classList.add('hidden'), 300);
+
+        if (success) {
+            // Lock the task locally
+            localStorage.setItem(`am_task_${currentTaskId}`, Date.now());
+
+            // Add points locally
+            let localPoints = parseFloat(localStorage.getItem('am_points')) || 0;
+            localStorage.setItem('am_points', localPoints + currentReward);
+
+            // SECURE DB SYNC
+            fetch(`${API_URL}/api/action`, {
+                method: "POST",
+                body: JSON.stringify({ 
+                    telegram_id: tgId, 
+                    action: "earn", 
+                    amount: currentReward,
+                    title: `Node ${currentTaskId} Extracted` 
+                }),
+                headers: { 'Content-Type': 'application/json' }
+            }).catch(err => console.error("Database Error:", err));
+
+            showToast(`Node ${currentTaskId} complete! +${currentReward} Aura`);
+            renderTasks();
+        } else {
+            if (tg) tg.showAlert("Connection Lost! You closed the sponsor page too early.");
+            else alert("Connection Lost! You closed the sponsor page too early.");
+        }
+    }
+
+    // --- Smart Anti-Cheat ---
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && isTaskActive) {
+            if (Date.now() < targetEndTime - 2000) {
+                clearInterval(currentTaskInterval);
+                finishTask(false);
+            }
+        }
+    });
+
+    // Passive Timer Update
+    setInterval(() => {
+        let now = Date.now();
+        let needsFullRender = false;
+
+        document.querySelectorAll('.timer-text').forEach(el => {
+            let expire = parseInt(el.getAttribute('data-expire'));
+            if (now >= expire) {
+                needsFullRender = true;
+            } else {
+                el.innerText = formatTimeLeft(expire - now);
+            }
+        });
+
+        if (needsFullRender) renderTasks();
+    }, 60000);
+
+    // Initial render
+    renderTasks();
+});
+</script>
+</body>
+</html>

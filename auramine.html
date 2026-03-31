@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AuraMine - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script src='//libtl.com/sdk.js' data-zone='10409671' data-sdk='show_10409671'></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#0f1115",          // Deep dark background
+              "on-surface": "#f8fafc",       // Crisp white text
+              "surface-container-lowest": "#15181e", 
+              "surface-container-low": "#1a1d24",
+              "surface-container": "#1f232b",
+              "surface-container-high": "#272c35",
+              "surface-container-highest": "#333945",
+              "on-surface-variant": "#94a3b8", // Muted text
+              "outline-variant": "#333945",
+              "primary": "#fbbf24",          // Glowing Gold/Amber
+              "primary-container": "#d97706",// Deep Amber
+              "on-primary": "#0f1115",       // Dark text on gold buttons
+              "secondary": "#38bdf8",        // Neon blue accent
+              "tertiary": "#a78bfa",         // Purple accent
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f1115; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .progress-ring-circle { transition: stroke-dashoffset 0.35s; transform: rotate(-90deg); transform-origin: 50% 50%; }
+        body { min-height: max(884px, 100dvh); }
+        
+        /* Custom Aura Glow Effect */
+        .aura-glow { box-shadow: 0 0 25px rgba(251, 191, 36, 0.15); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+
+<header class="fixed top-0 w-full z-50 bg-[#0f1115]/90 backdrop-blur-md flex items-center justify-between px-5 h-16 w-full border-b border-white/5">
+    <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl overflow-hidden bg-surface-container-highest border border-primary/20 p-0.5">
+            <img alt="User" class="w-full h-full object-cover rounded-lg" src="https://ui-avatars.com/api/?name=User&background=fbbf24&color=0f1115&rounded=false"/>
+        </div>
+        <div class="flex flex-col">
+            <span class="font-headline text-sm font-bold tracking-tight text-on-surface uppercase">Loading...</span>
+            <span class="text-[10px] text-primary font-medium opacity-80 font-mono">@username</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20 shadow-[0_0_10px_rgba(251,191,36,0.1)]">
+        <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">generating_tokens</span>
+        <span class="text-primary font-bold text-sm tracking-tight font-headline">0.0</span>
+    </div>
+</header>
+
+<main class="flex-1 pt-24 pb-28 px-5">
+    <section class="flex flex-col items-center justify-center space-y-10 py-2">
+        <div class="relative flex items-center justify-center">
+            <div class="absolute w-64 h-64 rounded-full bg-primary/10 blur-[50px]"></div>
+            
+            <svg class="w-64 h-64 drop-shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                <circle class="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="8"></circle>
+                <circle class="text-primary progress-ring-circle" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="691.15" stroke-dashoffset="691.15" stroke-linecap="round" stroke-width="8"></circle>
+            </svg>
+            <div class="absolute flex flex-col items-center text-center">
+                <span class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] uppercase mb-1">Hash Rate Limit</span>
+                <div class="flex items-baseline gap-1 font-headline">
+                    <span class="text-5xl font-extrabold text-on-surface tracking-tight">0</span>
+                    <span class="text-xl font-semibold text-on-surface-variant">/ 60</span>
+                </div>
+                <div class="mt-4 flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant">
+                    <span class="material-symbols-outlined text-[14px] text-secondary">memory</span>
+                    <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">0% Extracted</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="w-full max-w-sm px-2">
+            <button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 px-6 rounded-2xl font-headline font-bold text-lg aura-glow flex items-center justify-center gap-3 active:scale-[0.97] transition-all duration-200 uppercase tracking-wide">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pickaxe</span>
+                Initialize Miner
+            </button>
+            <p class="text-center text-on-surface-variant text-[11px] mt-5 font-medium uppercase tracking-widest opacity-60">
+                Establishing secure connection...
+            </p>
+        </div>
+    </section>
+
+    <section class="mt-6 grid grid-cols-2 gap-4">
+        <div class="bg-surface-container-low p-5 rounded-2xl border border-white/5 relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-16 h-16 bg-secondary/10 rounded-full blur-xl"></div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="material-symbols-outlined text-secondary text-lg">local_fire_department</span>
+                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Active Streak</span>
+            </div>
+            <div class="flex items-baseline gap-1 font-headline">
+                <span class="text-3xl font-bold text-on-surface">1</span>
+                <span class="text-xs font-medium text-on-surface-variant uppercase">Cycle</span>
+            </div>
+        </div>
+        
+        <div class="bg-surface-container-low p-5 rounded-2xl border border-white/5 relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-16 h-16 bg-tertiary/10 rounded-full blur-xl"></div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="material-symbols-outlined text-tertiary text-lg">military_tech</span>
+                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Global Rank</span>
+            </div>
+            <div class="flex items-baseline gap-1 font-headline">
+                <span class="text-3xl font-bold text-on-surface">#--</span>
+                <span class="text-xs font-medium text-tertiary uppercase">Top 5%</span>
+            </div>
+        </div>
+        
+        <div class="col-span-2 bg-gradient-to-r from-surface-container-low to-surface-container p-1 rounded-2xl cursor-pointer active:scale-[0.98] transition-transform">
+            <div class="bg-surface-container-lowest p-5 rounded-[14px] flex items-center justify-between border border-white/5 h-full">
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Mining Power</span>
+                    <span class="text-lg font-headline font-bold text-primary">Upgrade Hardware</span>
+                </div>
+                <div class="h-12 w-12 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary">bolt</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="fixed bottom-6 w-full px-5 z-50">
+    <nav class="bg-surface-container-high/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex justify-around items-center px-2 py-2 w-full">
+        <a class="flex flex-col items-center justify-center bg-primary/15 text-primary rounded-xl px-4 py-2 active:scale-90 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Hub</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_tasks.html">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Nodes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_withdraw.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Wallet</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Profile</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // --- MONETAG IN-APP INTERSTITIAL (AURAMINE ZONE) ---
+    if (typeof show_10409671 !== 'undefined') {
+        show_10409671({
+          type: 'inApp',
+          inAppSettings: {
+            frequency: 2,
+            capping: 0.1,
+            interval: 30,
+            timeout: 5,
+            everyPage: false
+          }
+        }).catch(e => console.log("Monetag InApp Init Error:", e));
+    }
+
+    // === CLOUDFLARE BACKEND ===
+    const API_URL = "https://auramine-backend.cyberx-authority.workers.dev";
+    
+    // Authenticate Telegram User
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+    const tgUser = tg?.initDataUnsafe?.user;
+    const tgId = tgUser ? String(tgUser.id) : "test_user_am001"; 
+
+    // --- Configuration & Local Variables ---
+    const MAX_ADS = 60;
+    const RESET_INTERVAL_MS = 6 * 60 * 60 * 1000; 
+    
+    let points = 0; 
+    let adCount = parseInt(localStorage.getItem('am_adCount')) || 0;
+    let firstAdTime = parseInt(localStorage.getItem('am_firstAdTime')) || null;
+    let btnPresses = parseInt(localStorage.getItem('am_btnPresses')) || 0;
+    let specialTarget = parseInt(localStorage.getItem('am_specialTarget')) || getRandomInt(8, 11);
+    
+    let isSpecialMode = btnPresses >= specialTarget;
+
+    // --- Dynamic UI Selectors ---
+    const ui = {
+        userName: document.querySelector('header .flex-col span:first-child'),
+        userHandle: document.querySelector('header .flex-col span:last-child'),
+        pointsDisplay: document.querySelector('header .bg-primary\\/10 span:last-child'),
+        progCurrent: document.querySelector('.text-5xl.font-extrabold'),
+        progMax: document.querySelector('.text-xl.font-semibold'),
+        progPercent: document.querySelector('.text-\\[10px\\].text-secondary'),
+        progRing: document.querySelector('.progress-ring-circle'),
+        actionBtn: document.querySelector('button.bg-gradient-to-r'),
+        statusText: document.querySelector('p.text-center.text-on-surface-variant'),
+        statStreak: document.querySelectorAll('section.mt-6.grid > div')[0]?.querySelector('.text-3xl'),
+        statRank: document.querySelectorAll('section.mt-6.grid > div')[1]?.querySelector('.text-3xl'),
+        multiplierCard: document.querySelector('.col-span-2') 
+    };
+
+    // === INITIALIZE APP ===
+    function loadUserData() {
+        if (tgUser) {
+            ui.userName.innerText = `${tgUser.first_name} ${tgUser.last_name || ''}`.trim();
+            ui.userHandle.innerText = `@${tgUser.username || tgUser.id}`;
+            
+            const avatarImg = document.querySelector('header img');
+            if (avatarImg) {
+                if (tgUser.photo_url) avatarImg.src = tgUser.photo_url;
+                else avatarImg.src = `https://ui-avatars.com/api/?name=${tgUser.first_name || 'User'}&background=fbbf24&color=0f1115&rounded=false`;
+            }
+        }
+
+        fetch(`${API_URL}/api/init`, {
+            method: "POST",
+            body: JSON.stringify({ telegram_id: tgId }),
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.user) {
+                points = data.user.balance; 
+                updateUI();
+            }
+        }).catch(err => {
+            console.error("API Load Error:", err);
+            points = parseFloat(localStorage.getItem('am_points')) || 0;
+            updateUI();
+        });
+    }
+
+    // --- Core Functions ---
+    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+    function showToast(message) {
+        const existing = document.getElementById('am-toast');
+        if(existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.id = 'am-toast';
+        toast.className = 'fixed bottom-32 left-1/2 -translate-x-1/2 bg-surface-container-high border border-white/10 text-primary px-6 py-3 rounded-full text-xs font-bold font-headline uppercase tracking-widest shadow-2xl z-[150] transition-opacity duration-300 opacity-0 whitespace-nowrap';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }
+
+    function checkResetCycle() {
+        if (firstAdTime && (Date.now() - firstAdTime) > RESET_INTERVAL_MS) {
+            adCount = 0;
+            firstAdTime = null;
+            localStorage.setItem('am_adCount', 0);
+            localStorage.removeItem('am_firstAdTime');
+        }
+    }
+
+    function updateStreak() {
+        const today = new Date();
+        const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+        let lastDate = localStorage.getItem('am_lastLoginDate');
+        let currentStreak = parseInt(localStorage.getItem('am_streakCount')) || 0;
+
+        if (lastDate !== dateStr) {
+            if (lastDate) {
+                let yesterday = new Date(today);
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yestStr = yesterday.getFullYear() + '-' + String(yesterday.getMonth() + 1).padStart(2, '0') + '-' + String(yesterday.getDate()).padStart(2, '0');
+                if (lastDate === yestStr) currentStreak++;
+                else currentStreak = 1; 
+            } else {
+                currentStreak = 1; 
+            }
+            localStorage.setItem('am_lastLoginDate', dateStr);
+            localStorage.setItem('am_streakCount', currentStreak);
+        }
+        if (ui.statStreak) ui.statStreak.innerText = currentStreak;
+    }
+
+    function generateMockStats() {
+        const d = new Date();
+        let period = d.getDate() <= 13 ? 1 : (d.getDate() <= 28 ? 2 : 3);
+        const currentEpoch = `${d.getFullYear()}-${d.getMonth()}-${period}`;
+        const savedEpoch = localStorage.getItem('am_statsEpoch');
+        
+        if (savedEpoch !== currentEpoch) {
+            localStorage.setItem('am_statRank', getRandomInt(10, 5000));
+            localStorage.setItem('am_statsEpoch', currentEpoch);
+        }
+
+        if(ui.statRank) ui.statRank.innerText = `#${localStorage.getItem('am_statRank')}`;
+    }
+
+    if (ui.multiplierCard) {
+        ui.multiplierCard.addEventListener('click', () => { showToast("Hardware upgrade locked"); });
+    }
+
+    function updateUI() {
+        checkResetCycle();
+        isSpecialMode = btnPresses >= specialTarget;
+
+        ui.pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1);
+
+        ui.progCurrent.innerText = adCount;
+        ui.progMax.innerText = `/ ${MAX_ADS}`;
+        let percent = Math.min((adCount / MAX_ADS) * 100, 100);
+        ui.progPercent.innerText = `${percent.toFixed(0)}% Extracted`;
+
+        const circumference = 691.15;
+        const offset = circumference - (percent / 100) * circumference;
+        ui.progRing.style.strokeDashoffset = offset;
+
+        if (adCount >= MAX_ADS) {
+            ui.actionBtn.classList.add('opacity-50', 'pointer-events-none', 'grayscale');
+            ui.actionBtn.innerHTML = `<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span> Rig Cooldown`;
+            let timeLeft = (firstAdTime + RESET_INTERVAL_MS) - Date.now();
+            let hrs = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+            let mins = Math.floor((timeLeft / 1000 / 60) % 60);
+            ui.statusText.innerText = `Limit reached. Resets in ${hrs}h ${mins}m`;
+        } else {
+            ui.actionBtn.classList.remove('opacity-50', 'pointer-events-none', 'grayscale');
+            if (isSpecialMode) {
+                ui.actionBtn.innerHTML = `<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">diamond</span> Overclock Yield`;
+                ui.actionBtn.className = "w-full bg-gradient-to-r from-secondary to-blue-600 text-white py-4 px-6 rounded-2xl font-headline font-bold text-lg shadow-[0_0_20px_rgba(56,189,248,0.3)] flex items-center justify-center gap-3 active:scale-[0.97] transition-all duration-200 uppercase tracking-wide";
+                ui.statusText.innerText = `High-Yield block detected!`;
+            } else {
+                ui.actionBtn.innerHTML = `<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pickaxe</span> Mine Aura`;
+                ui.actionBtn.className = "w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 px-6 rounded-2xl font-headline font-bold text-lg aura-glow flex items-center justify-center gap-3 active:scale-[0.97] transition-all duration-200 uppercase tracking-wide";
+                ui.statusText.innerText = `${specialTarget - btnPresses} hashes until Overclock`;
+            }
+        }
+    }
+
+    // --- Action Button Click (AuraMine SDK) ---
+    ui.actionBtn.addEventListener('click', () => {
+        if (adCount >= MAX_ADS) return;
+        
+        const originalHtml = ui.actionBtn.innerHTML;
+        const originalClass = ui.actionBtn.className;
+        
+        ui.actionBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Extracting...`;
+        ui.actionBtn.classList.add('opacity-80', 'pointer-events-none');
+        ui.statusText.innerText = "Connecting to mining pool...";
+
+        if (typeof show_10409671 !== 'undefined') {
+            if (isSpecialMode) {
+                show_10409671('pop').then(() => {
+                    finishTask(true);
+                    resetButton(originalHtml, originalClass);
+                }).catch(e => {
+                    console.log("Ad Error:", e);
+                    showToast("Extraction failed or interrupted.");
+                    resetButton(originalHtml, originalClass);
+                });
+            } else {
+                show_10409671().then(() => {
+                    finishTask(true);
+                    resetButton(originalHtml, originalClass);
+                }).catch(e => {
+                    console.log("Ad Error:", e);
+                    showToast("Extraction failed or interrupted.");
+                    resetButton(originalHtml, originalClass);
+                });
+            }
+        } else {
+            showToast("Network offline. Try again.");
+            resetButton(originalHtml, originalClass);
+        }
+
+        function resetButton(html, cls) {
+            ui.actionBtn.innerHTML = html;
+            ui.actionBtn.className = cls;
+            updateUI(); 
+        }
+    });
+
+    // === SAVE EARNINGS ===
+    function finishTask(success) {
+        if (success) {
+            let reward = isSpecialMode ? (Math.random() < 0.5 ? 2.5 : 3.0) : (Math.random() < 0.5 ? 1.0 : 1.5);
+            let title = isSpecialMode ? "Overclocked Block Mined" : "Standard Block Mined";
+
+            fetch(`${API_URL}/api/action`, {
+                method: "POST",
+                body: JSON.stringify({ 
+                    telegram_id: tgId, 
+                    action: "earn", 
+                    amount: reward,
+                    title: title 
+                }),
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.user) {
+                    points = data.user.balance; 
+                    localStorage.setItem('am_points', points); 
+                    updateUI();
+                }
+            }).catch(err => {
+                console.error("Error saving reward:", err);
+                points += reward;
+                localStorage.setItem('am_points', points);
+                updateUI();
+            });
+
+            if (isSpecialMode) {
+                btnPresses = 0;
+                specialTarget = getRandomInt(8, 11);
+                localStorage.setItem('am_specialTarget', specialTarget);
+            } else {
+                btnPresses++;
+            }
+
+            adCount++;
+            if (!firstAdTime) firstAdTime = Date.now();
+            
+            localStorage.setItem('am_adCount', adCount);
+            localStorage.setItem('am_firstAdTime', firstAdTime);
+            localStorage.setItem('am_btnPresses', btnPresses);
+            
+            showToast(`Mined +${reward} Aura`);
+            updateUI();
+        }
+    }
+
+    // Boot App
+    updateStreak();
+    generateMockStats();
+    loadUserData(); 
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AuraMine - Wallet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script src='//libtl.com/sdk.js' data-zone='10409671' data-sdk='show_10409671'></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#0f1115",          
+              "on-surface": "#f8fafc",       
+              "surface-container-lowest": "#15181e", 
+              "surface-container-low": "#1a1d24",
+              "surface-container": "#1f232b",
+              "surface-container-high": "#272c35",
+              "surface-container-highest": "#333945",
+              "on-surface-variant": "#94a3b8", 
+              "outline-variant": "#333945",
+              "primary": "#fbbf24",          
+              "primary-container": "#d97706",
+              "on-primary": "#0f1115",       
+              "secondary": "#38bdf8",        
+              "tertiary": "#a78bfa",         
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f1115; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { min-height: max(884px, 100dvh); }
+        .aura-glow { box-shadow: 0 0 25px rgba(251, 191, 36, 0.15); }
+        
+        /* Custom details styling */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col selection:bg-primary/20 selection:text-primary">
+
+<header class="fixed top-0 w-full z-50 bg-[#0f1115]/90 backdrop-blur-md flex items-center justify-between px-5 h-16 w-full border-b border-white/5">
+    <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl overflow-hidden bg-surface-container-highest border border-primary/20 p-0.5">
+            <img alt="User" class="w-full h-full object-cover rounded-lg" src="https://ui-avatars.com/api/?name=User&background=fbbf24&color=0f1115&rounded=false"/>
+        </div>
+        <div class="flex flex-col">
+            <span class="font-headline text-sm font-bold tracking-tight text-on-surface uppercase">Aura Wallet</span>
+            <span class="text-[10px] text-emerald-400 font-medium opacity-80 font-mono flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Network Secure
+            </span>
+        </div>
+    </div>
+</header>
+
+<main class="pt-24 pb-32 px-5 space-y-6 max-w-md mx-auto w-full">
+    
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-container p-6 text-on-primary aura-glow border border-primary/50">
+        <div class="relative z-10 flex flex-col gap-1">
+            <span class="text-[10px] font-bold uppercase tracking-widest opacity-80 font-headline">Available Balance</span>
+            <h1 id="total-points-display" class="text-4xl font-headline font-extrabold tracking-tight mt-1">Syncing...</h1>
+            <div class="mt-5 inline-flex items-center gap-2 bg-black/20 w-fit px-3 py-1.5 rounded-lg text-xs font-bold font-mono backdrop-blur-sm border border-black/10">
+                <span class="material-symbols-outlined text-[14px]">lock_open</span>
+                Min Withdrawal: 1000 Aura
+            </div>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/20 rounded-full blur-3xl"></div>
+        <div class="absolute right-4 top-4 opacity-20">
+            <span class="material-symbols-outlined !text-[80px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+        </div>
+    </section>
+
+    <section class="bg-surface-container-low border-l-4 border-primary p-4 rounded-r-2xl flex gap-3 items-start border-y border-r border-y-white/5 border-r-white/5 shadow-lg">
+        <span class="material-symbols-outlined text-primary mt-0.5">event_available</span>
+        <p class="text-xs font-medium text-on-surface-variant leading-relaxed">
+            প্রতি মাসের <span class="text-primary font-bold">10 থেকে 13</span> এবং <span class="text-primary font-bold">25 থেকে 28</span> তারিখ withdraw request সাবমিট করুন।
+        </p>
+    </section>
+
+    <div id="withdraw-methods-wrapper" class="space-y-3 transition-opacity duration-300">
+        <h2 class="text-lg font-headline font-bold px-1 text-on-surface tracking-wide">Select Network</h2>
+
+        <details class="group bg-surface-container-low rounded-2xl border border-white/5 overflow-hidden transition-all duration-300 open:border-primary/30 open:shadow-[0_0_15px_rgba(251,191,36,0.1)]" open>
+            <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none active:bg-white/5 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary border border-white/5 group-open:bg-primary/10 group-open:border-primary/30 transition-colors">
+                        <span class="material-symbols-outlined">currency_bitcoin</span>
+                    </div>
+                    <span class="font-bold text-on-surface font-headline tracking-wide">Crypto Wallet</span>
+                </div>
+                <span class="material-symbols-outlined group-open:rotate-180 transition-transform text-outline-variant">expand_more</span>
+            </summary>
+            
+            <div class="p-5 pt-0 space-y-5 bg-surface-container-lowest/50">
+                <div class="grid grid-cols-3 gap-3">
+                    <button class="method-btn flex flex-col items-center justify-center p-3 rounded-xl border border-white/10 hover:bg-surface-container transition-colors relative overflow-hidden" data-type="crypto" data-name="USDT-TRC20">
+                        <div class="text-[12px] font-bold text-on-surface font-headline">USDT</div>
+                        <div class="text-[9px] text-on-surface-variant uppercase tracking-widest mt-1">TRC20</div>
+                    </button>
+                    <button class="method-btn flex flex-col items-center justify-center p-3 rounded-xl border border-white/10 hover:bg-surface-container transition-colors relative overflow-hidden" data-type="crypto" data-name="BNB-BEP20">
+                        <div class="text-[12px] font-bold text-on-surface font-headline">BNB</div>
+                        <div class="text-[9px] text-on-surface-variant uppercase tracking-widest mt-1">BEP20</div>
+                    </button>
+                    <button class="method-btn flex flex-col items-center justify-center p-3 rounded-xl border border-white/10 hover:bg-surface-container transition-colors relative overflow-hidden" data-type="crypto" data-name="LTC">
+                        <div class="text-[12px] font-bold text-on-surface font-headline">LTC</div>
+                        <div class="text-[9px] text-on-surface-variant uppercase tracking-widest mt-1">Litecoin</div>
+                    </button>
+                </div>
+                
+                <div id="crypto-input-section" class="space-y-2 hidden animate-[fadeIn_0.3s_ease-out]">
+                    <label class="text-[10px] font-bold text-primary uppercase tracking-widest px-1 font-mono">Wallet Address</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">account_balance_wallet</span>
+                        <input id="crypto-input" class="w-full h-14 bg-surface-container border border-white/10 rounded-xl pl-12 pr-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:bg-surface-container-highest transition-all outline-none font-mono placeholder-on-surface-variant/50" placeholder="Paste deposit address" type="text"/>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="group bg-surface-container-low rounded-2xl border border-white/5 overflow-hidden transition-all duration-300 open:border-primary/30 open:shadow-[0_0_15px_rgba(251,191,36,0.1)]">
+            <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none active:bg-white/5 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary border border-white/5 group-open:bg-primary/10 group-open:border-primary/30 transition-colors">
+                        <span class="material-symbols-outlined">account_balance</span>
+                    </div>
+                    <span class="font-bold text-on-surface font-headline tracking-wide">Local Mobile Banking</span>
+                </div>
+                <span class="material-symbols-outlined group-open:rotate-180 transition-transform text-outline-variant">expand_more</span>
+            </summary>
+            
+            <div class="p-5 pt-0 space-y-5 bg-surface-container-lowest/50">
+                <div class="grid grid-cols-3 gap-3">
+                    <button class="method-btn flex flex-col items-center justify-center p-3 rounded-xl border border-white/10 hover:bg-surface-container transition-colors overflow-hidden bg-white/5" data-type="local" data-name="Bkash">
+                        <img alt="bkash" class="h-6 object-contain pointer-events-none" src="bkash.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                        <span class="text-[10px] font-bold hidden font-headline text-white">bKash</span>
+                    </button>
+                    
+                    <button class="method-btn flex flex-col items-center justify-center p-3 rounded-xl border border-white/10 hover:bg-surface-container transition-colors overflow-hidden bg-white/5" data-type="local" data-name="Nagad">
+                        <img alt="nagad" class="h-8 object-contain pointer-events-none" src="nagad.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                        <span class="text-[10px] font-bold hidden font-headline text-white">Nagad</span>
+                    </button>
+                    
+                    <button class="method-btn flex flex-col items-center justify-center p-3 rounded-xl border border-white/10 hover:bg-surface-container transition-colors overflow-hidden bg-white/5" data-type="local" data-name="Rocket">
+                        <img alt="rocket" class="h-6 object-contain pointer-events-none" src="rocket.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                        <span class="text-[10px] font-bold hidden font-headline text-white">Rocket</span>
+                    </button>
+                </div>
+
+                <div id="local-input-section" class="space-y-2 hidden animate-[fadeIn_0.3s_ease-out]">
+                    <label class="text-[10px] font-bold text-primary uppercase tracking-widest px-1 font-mono">Personal Account Number</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">call</span>
+                        <input id="local-input" class="w-full h-14 bg-surface-container border border-white/10 rounded-xl pl-12 pr-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:bg-surface-container-highest transition-all outline-none font-mono placeholder-on-surface-variant/50" placeholder="01XXXXXXXXX" type="tel"/>
+                    </div>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="pt-6">
+        <button id="submit-withdraw" class="w-full h-14 rounded-2xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold text-lg aura-glow active:scale-[0.98] transition-transform duration-100 flex items-center justify-center gap-2 disabled:opacity-50 disabled:grayscale disabled:pointer-events-none uppercase tracking-wide">
+            Initiate Transfer
+            <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+        <p class="text-center text-[10px] text-on-surface-variant mt-5 font-medium px-8 uppercase tracking-widest font-mono">
+            Transaction is securely logged on the database
+        </p>
+    </div>
+</main>
+
+<div class="fixed bottom-6 w-full px-5 z-50">
+    <nav class="bg-surface-container-high/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex justify-around items-center px-2 py-2 w-full">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 px-4 py-2 rounded-xl" href="auramine.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Hub</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_tasks.html">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Nodes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-primary/15 text-primary rounded-xl px-4 py-2 active:scale-90 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Wallet</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90 transition-all duration-200 rounded-xl px-4 py-2" href="am_profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-['Inter'] text-[9px] font-bold uppercase tracking-widest mt-1">Profile</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // === CLOUDFLARE CONFIG ===
+    const API_URL = "https://auramine-backend.cyberx-authority.workers.dev";
+    
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+    const tgUser = tg?.initDataUnsafe?.user;
+    const tgId = tgUser ? String(tgUser.id) : "test_user_am001"; 
+
+    // Header Profile Picture Update
+    if (tgUser) {
+        const avatarImg = document.querySelector('header img');
+        if (avatarImg) {
+            if (tgUser.photo_url) avatarImg.src = tgUser.photo_url;
+            else avatarImg.src = `https://ui-avatars.com/api/?name=${tgUser.first_name || 'User'}&background=fbbf24&color=0f1115&rounded=false`;
+        }
+    }
+
+    // State management
+    let points = 0;
+    let selectedType = null;
+    let selectedMethodName = null;
+    
+    // UI Elements
+    const pointsDisplay = document.getElementById('total-points-display');
+    const withdrawWrapper = document.getElementById('withdraw-methods-wrapper');
+    const submitBtn = document.getElementById('submit-withdraw');
+    
+    const methodBtns = document.querySelectorAll('.method-btn');
+    const cryptoSection = document.getElementById('crypto-input-section');
+    const localSection = document.getElementById('local-input-section');
+    const cryptoInput = document.getElementById('crypto-input');
+    const localInput = document.getElementById('local-input');
+
+    // Custom Toast Notification (Aura Style)
+    function showToast(message) {
+        const existing = document.getElementById('am-toast');
+        if(existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.id = 'am-toast';
+        toast.className = 'fixed bottom-32 left-1/2 -translate-x-1/2 bg-surface-container-highest border border-white/10 text-primary px-6 py-3 rounded-full text-xs font-bold font-headline uppercase tracking-widest shadow-[0_0_20px_rgba(0,0,0,0.8)] z-[150] transition-opacity duration-300 opacity-0 whitespace-nowrap text-center';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }
+
+    // Fetch True Balance from Cloudflare
+    fetch(`${API_URL}/api/init`, {
+        method: "POST",
+        body: JSON.stringify({ telegram_id: tgId }),
+        headers: { 'Content-Type': 'application/json' }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.user) {
+            points = data.user.balance;
+            pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1);
+        }
+    }).catch(err => {
+        console.error("API Load Error:", err);
+        // Fallback to local storage if API is unreachable temporarily
+        points = parseFloat(localStorage.getItem('am_points')) || 0;
+        pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1);
+    });
+
+    // Date Restriction Logic
+    const today = new Date().getDate();
+    const isWithdrawPeriod = (today >= 10 && today <= 13) || (today >= 25 && today <= 28);
+    
+    if (!isWithdrawPeriod) {
+        withdrawWrapper.classList.add('opacity-50', 'pointer-events-none', 'grayscale');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `Window Closed <span class="material-symbols-outlined">lock</span>`;
+    }
+
+    // Method Selection Logic
+    methodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            methodBtns.forEach(b => {
+                b.classList.remove('border-primary', 'bg-primary/10');
+                b.classList.add('border-white/10');
+            });
+            
+            btn.classList.add('border-primary', 'bg-primary/10');
+            btn.classList.remove('border-white/10');
+            
+            selectedType = btn.getAttribute('data-type');
+            selectedMethodName = btn.getAttribute('data-name');
+            
+            if (selectedType === 'crypto') {
+                cryptoSection.classList.remove('hidden');
+                localSection.classList.add('hidden');
+            } else {
+                localSection.classList.remove('hidden');
+                cryptoSection.classList.add('hidden');
+            }
+        });
+    });
+
+    // Accordion UI Enhancements
+    const accordions = document.querySelectorAll('details');
+    accordions.forEach(acc => {
+        acc.addEventListener('click', (e) => {
+            if (!acc.hasAttribute('open')) {
+                accordions.forEach(other => {
+                    if (other !== acc) other.removeAttribute('open');
+                });
+            }
+        });
+    });
+
+    // Submit Withdrawal securely to Cloudflare
+    submitBtn.addEventListener('click', () => {
+        if (points < 1000) return showToast("Insufficient Funds: Min 1000 Aura");
+        if (!selectedType || !selectedMethodName) return showToast("Select a transfer network.");
+        
+        let accountDetails = selectedType === 'crypto' ? cryptoInput.value.trim() : localInput.value.trim();
+        if (!accountDetails) return showToast(`Enter ${selectedType === 'crypto' ? 'Wallet Address' : 'Account Number'}`);
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `Connecting... <span class="material-symbols-outlined animate-spin">sync</span>`;
+        showToast("Initiating secure transfer...");
+
+        fetch(`${API_URL}/api/action`, {
+            method: "POST",
+            body: JSON.stringify({ 
+                telegram_id: tgId, 
+                action: "withdraw", 
+                amount: points, // Withdraws full balance
+                details: {
+                    type: selectedType,
+                    network: selectedMethodName,
+                    address: accountDetails
+                }
+            }),
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.error) {
+                showToast(data.error);
+                resetSubmitBtn();
+                return;
+            }
+            
+            // Deduct locally and update UI
+            points = data.user.balance;
+            pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1);
+            localStorage.setItem('am_points', points);
+            
+            // Reset fields
+            cryptoInput.value = '';
+            localInput.value = '';
+            selectedType = null;
+            selectedMethodName = null;
+            cryptoSection.classList.add('hidden');
+            localSection.classList.add('hidden');
+            
+            methodBtns.forEach(b => {
+                b.classList.remove('border-primary', 'bg-primary/10');
+                b.classList.add('border-white/10');
+            });
+
+            resetSubmitBtn();
+
+            if (tg) tg.showAlert("Transfer request securely logged! Awaiting Admin approval.");
+            else alert("Transfer request securely logged! Awaiting Admin approval.");
+        })
+        .catch(err => {
+            console.error(err);
+            showToast("Network Error. Connection timed out.");
+            resetSubmitBtn();
+        });
+    });
+
+    function resetSubmitBtn() {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `Initiate Transfer <span class="material-symbols-outlined">arrow_forward</span>`;
+    }
+});
+</script>
+</body>
+</html>
